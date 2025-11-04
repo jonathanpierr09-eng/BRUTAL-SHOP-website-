@@ -1,0 +1,186 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BRUTAL SHOP - Diamants Free Fire</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+}
+    header {
+      background: #000;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+}
+    nav {
+      background: #ff6600;
+      padding: 10px;
+      text-align: center;
+}
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+}
+.hero {
+      background: url('https://otkratos.store/assets/proof1-BpzxebBr.jpg') no-repeat center center;
+      background-size: cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px #000;
+}
+.section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+}
+.card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.card img {
+      max-width: 100px;
+      float: left;
+      margin-right: 20px;
+}
+    footer {
+      background: #000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BRUTAL SHOP</h1>
+    <p>Diamants Free Fire - Livraison instantanée</p>
+  </header>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#">Recharge</a>
+    <a href="#">Tournois</a>
+    <a href="#">Parrainage</a>
+    <a href="#">Gestion</a>
+  </nav>
+  <div class="hero">
+    Offres Spéciales Free Fire 💎
+  </div>
+  <div class="section">
+    <div class="card">
+      <img src="https://otkratos.store/assets/month_icon-CD7il4gs.png" alt="Mois">
+      <h2>Abonnement Mensuel</h2>
+      <p>6800F - Recevez vos diamants chaque mois avec bonus VIP.</p>
+    </div>
+    <div class="card">
+      <img src="https://otkratos.store/assets/week_icon-xbBdu6JH.png" alt="Semaine">
+      <h2>Pack Hebdomadaire</h2>
+      <p>1700F - Recharge rapide et sécurisée pour une semaine de jeu intense.</p>
+    </div>
+    <div class="card">
+      <img src="https://otkratos.store/assets/lvl_up-BlZjCRgI.png" alt="Level Up">
+      <h2>Level Up Pass</h2>
+      <p>2500F - Boostez votre niveau avec des récompenses exclusives.</p>
+    </div>
+  </div>
+  <footer>
+    © 2025 BRUTAL SHOP - Développé avec ❤️ par Jonathan prime 👌
+  </footer>
+</body>
+</html>
+```
+```html
+<form action="traitement_commande.php" method="POST" style="max-width:600px; margin:auto; background:#fff; padding:20px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+  <h2>📦 Passer une commande</h2>
+
+  <label for="nom">Nom complet:</label><br>
+  <input type="text" id="nom" name="nom" required><br><br>
+
+  <label for="id_ff">ID Free Fire:</label><br>
+  <input type="text" id="id_ff" name="id_ff" required><br><br>
+
+  <label for="pack">Choisissez votre pack:</label><br>
+  <select id="pack" name="pack" required>
+    <option value="weekly">Pack Hebdomadaire - 1700F</option>
+    <option value="monthly">Abonnement Mensuel - 6800F</option>
+    <option value="levelup">Level Up Pass - 2300F</option>
+  </select><br><br>
+
+  <label for="paiement">Méthode de paiement:</label><br>
+  <select id="paiement" name="paiement" required>
+    <option value="wave">Wave</option>
+    <option value="orange">Orange Money</option>
+    <option value="moov">Moov Money</option>
+  </select><br><br>
+
+  <label for="numero">Numéro de paiement:</label><br>
+  <input type="text" id="numero" name="numero" required><br><br>
+
+  <label for="preuve">Preuve de paiement (lien ou référence):</label><br>
+  <input type="text" id="preuve" name="preuve" required><br><br>
+
+  <button type="submit" style="background:#ff6600; color:white; padding:10px 20px; border:none; border-radius:5px;">Envoyer la commande</button>
+</form>
+```
+```php
+<?php
+// Récupération des données du formulaire
+$nom = $_POST['nom'];
+$id_ff = $_POST['id_ff'];
+$pack = $_POST['pack'];
+$paiement = $_POST['paiement'];
+$numero = $_POST['numero'];
+$preuve = $_POST['preuve'];
+
+// Ton token et ton ID Telegram
+$token = "8223940988:AAFyYZPnUyldda6xOOOlJ05AvIJNLuGjnVU";
+$chat_id = "5796578155";
+
+// Message à envoyer
+$message = "📦 *Nouvelle commande reçue!*\n\n";
+$message.= "👤 Nom: $nom\n";
+$message.= "🆔 ID Free Fire: $id_ff\n";
+$message.= "📦 Pack: $pack\n";
+$message.= "💳 Paiement: $paiement\n";
+$message.= "📱 Numéro: $numero\n";
+$message.= "🧾 Preuve: $preuve";
+
+// URL de l'API Telegram
+$url = "https://api.telegram.org/bot$token/sendMessage";
+
+// Envoi via cURL
+$params = [
+    'chat_id' => $chat_id,
+    'text' => $message,
+    'parse_mode' => 'Markdown'
+];
+
+$options = [
+    'http' => [
+        'method'  => 'POST',
+        'header'  => "Content-Type:application/x-www-form-urlencoded\r\n",
+        'content' => http_build_query($params),
+    ]
+];
+
+$context  = stream_context_create($options);
+$result = file_get_contents($url, false, $context);
+
+// Redirection ou message de confirmation
+header("Location: merci.html");
+exit;
+?>
+```
